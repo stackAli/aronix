@@ -1,0 +1,953 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+.hero-content {
+  position: relative; /* stays above particles */
+  z-index: 1;
+  text-align: center;
+  color: #000000; /* your brand color */
+  padding: 20vh 2rem 5rem; /* top spacing for hero, responsive horizontal padding */
+  max-width: 900px; /* keeps text readable on large screens */
+  margin: 0 auto; /* center horizontally */
+  animation: fadeInUp 1s ease forwards; /* subtle entrance animation */
+}
+
+/* Headline */
+.hero-content h1 {
+ 
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Paragraph */
+.hero-content p {
+  
+  line-height: 1.8;
+  margin: 0 auto;
+  max-width: 700px; /* controls width for readability */
+  color: #000000; /* slightly darker for contrast */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-content {
+    padding: 15vh 1.5rem 3rem;
+  }
+
+  .hero-content h1 {
+    font-size: 2.25rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
+
+/* Optional subtle fade-in-up animation */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-hero {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #f4b2c6, #81133b);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+  border-radius: 50px;
+  box-shadow: 0 8px 20px rgba(129, 19, 59, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-hero:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(129, 19, 59, 0.5);
+  background: linear-gradient(135deg, #81133b, #f4b2c6);
+}
+
+
+</style>
+<!-- Hero Section with tsParticles -->
+<section class="hero-section" style="position: relative; min-height: 80vh; overflow: hidden; background: linear-gradient(105deg, #f4b2c6 0%, #ffffff 90%);" >
+    <!-- tsParticles container -->
+    <div id="tsparticles" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;"></div>
+
+    <!-- Your page content on top of particles -->
+    <div class="hero-content">
+        <h1>Smarter Workflows = Faster Growth</h1>
+        <p>At Aronix, we design intelligent automations that cut out repetitive tasks and streamline your operations. From lead generation to customer support, our AI-driven workflows save hours every week, helping your business run faster, leaner, and smarter, so you can focus on what truly drives growth</p>
+        <a href="/book" class="btn-hero">Book a Meeting</a>
+    </div>
+    
+</section>
+<!-- How Aronix Works Section -->
+<section class="process-step">
+  <div class="process-container">
+    <h2 style="text-align: center; color: #ff4d7e; font-size: 2.5rem; font-weight: 700; margin-bottom: 3rem;">
+      How Aronix Works?
+    </h2>
+    <div class="process-grid">
+
+      <!-- STEP 1 -->
+      <div class="process-card step-1">
+        <div class="process-number">1</div>
+        <div class="process-card-inner">
+          <h3 class="process-title">Discovery & Consultation</h3>
+          <div class="process-divider"></div>
+          <p class="process-description">
+            We analyze your goals and pinpoint where automation can save the most time.
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="process-card step-2">
+        <div class="process-number">2</div>
+        <div class="process-card-inner">
+          <h3 class="process-title">Solution Design</h3>
+          <div class="process-divider"></div>
+          <p class="process-description">
+            We architect scalable workflows tailored to your systems and constraints.
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="process-card step-3">
+        <div class="process-number">3</div>
+        <div class="process-card-inner">
+          <h3 class="process-title">Build & Integrate</h3>
+          <div class="process-divider"></div>
+          <p class="process-description">
+            Automation is implemented, tested, and integrated into your operations.
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="process-card step-4">
+        <div class="process-number">4</div>
+        <div class="process-card-inner">
+          <h3 class="process-title">Launch & Scale</h3>
+          <div class="process-divider"></div>
+          <p class="process-description">
+            We monitor performance and scale automation as your business grows.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CSS for How Aronix Works Section -->
+<style>
+.process-step {
+  background: #000;
+  padding: 80px 20px;
+}
+
+.process-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+/* Card */
+.process-card {
+  position: relative;
+  text-align: center;
+  padding-top: 32px;
+}
+
+/* Inner container */
+.process-card-inner {
+  padding: 60px 25px 40px;
+  border-radius: 14px;
+  height: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.process-card-inner:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(255,77,126,0.4);
+}
+
+/* Step colors */
+.process-card.step-1 .process-card-inner { background: #f5b2c6; }
+.process-card.step-2 .process-card-inner { background: #f5b2c6; }
+.process-card.step-3 .process-card-inner { background: #f5b2c6; }
+.process-card.step-4 .process-card-inner { background: #f5b2c6; }
+
+/* Number badge */
+.process-number {
+  position: absolute;
+  top: 10;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ff4d7e;
+  color: #000;
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* Title */
+.process-title {
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  letter-spacing: 1.5px;
+  color: black;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  padding: 20px 0px;
+}
+
+/* Divider */
+.process-divider {
+  width: 70%;
+  margin: 0 auto 18px;
+  border-bottom: 3px dotted #ff4d7e;
+}
+
+/* Description */
+.process-description {
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: black;
+  padding-bottom: 50px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+
+<style>
+    .help-section {
+  background: linear-gradient(135deg, #f4b2c6, #81133b); /* gradient background */
+  color: black;
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.help-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.help-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.help-section p {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  color: #fff;
+}
+
+.btn-help {
+  display: inline-block;
+  padding: 0.85rem 2.2rem;
+  background: #ff4d7e;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(255, 77, 126, 0.4);
+}
+
+.btn-help:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(255, 77, 126, 0.5);
+  background: #e03a6c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .help-section h2 {
+    font-size: 2rem;
+  }
+
+  .help-section p {
+    font-size: 1rem;
+  }
+
+  .btn-help {
+    font-size: 1rem;
+    padding: 0.7rem 1.8rem;
+  }
+}
+
+</style>
+<!-- How Can We Help You Section -->
+<section class="help-section">
+  <div class="help-container">
+    <h2>How Can We Help You?</h2>
+    <p>
+      We design AI-powered automations that save you hours every week. From streamlining your workflows to integrating tools you already use, Aronix helps you run smarter, faster, and more efficiently.
+    </p>
+    <a href="/book" class="btn-help">Book a Meeting</a>
+  </div>
+</section>
+
+<!-- Services / Solutions Section -->
+<section class="solutions-section">
+  <div class="solutions-container">
+    <h2>Our Solutions</h2>
+    <div class="solutions-grid">
+
+      <!-- Card 1 -->
+      <div class="solution-card">
+        <h3>Business Process Automation</h3>
+        <p>We help you automate repetitive workflows so your team can focus on high-value tasks instead of manual, time-consuming ones.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="solution-card">
+        <h3>AI Chatbots & Customer Support</h3>
+        <p>Our intelligent chatbots handle customer queries, lead capture, and support ensuring your business is available 24/7 without extra staff.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="solution-card">
+        <h3>Lead Generation Automation</h3>
+        <p>We build smart lead systems that automatically find, qualify, and organize potential customers, so you never miss an opportunity.</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="solution-card">
+        <h3>Workflow Integration</h3>
+        <p>Aronix connects all your tools from CRMs to Google Sheets to Slack creating a seamless system where data flows automatically.</p>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="solution-card">
+        <h3>Social Media Automation</h3>
+        <p>From scheduling posts to generating content ideas, we use AI to make your brand consistent, active, and engaging across all platforms.</p>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="solution-card">
+        <h3>Reporting and Analytics</h3>
+        <p>We automate your reporting process with real-time dashboards, giving you clear insights and performance metrics without any manual effort.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<style>
+    .solutions-section {
+  background-color: #f9f9f9;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.solutions-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.solutions-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #81133b;
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Card styling */
+.solution-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 30px 25px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+}
+
+.solution-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.solution-card h3 {
+  font-size: 1.5rem;
+  color: #ff4d7e;
+  margin-bottom: 15px;
+}
+
+.solution-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .solutions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .solutions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+
+
+
+<!-- Some Numbers Section -->
+<section class="numbers-section">
+  <div class="numbers-container">
+    <h2>Some Numbers</h2>
+   
+
+    <div class="numbers-grid">
+      <div class="number-card">
+        <div class="number-counter" data-target="74">0</div>
+        <p>Satisfied Clients</p>
+      </div>
+
+      <div class="number-card">
+        <div class="number-counter" data-target="150">0</div>
+        <p>Projects Completed</p>
+      </div>
+
+      <div class="number-card">
+        <div class="number-counter" data-target="19">0</div>
+        <p>Businesses Fully Automated</p>
+      </div>
+
+      <div class="number-card">
+        <div class="number-counter" data-target="32000">0</div>
+        <p>Lines of Code</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+    /* =========================
+   Numbers / Metrics Section
+   ========================= */
+
+.numbers-section {
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #111827 45%,
+    #1f2937 100%
+  );
+  color: #f9fafb;
+  padding: 96px 24px;
+  text-align: center;
+}
+
+.numbers-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Heading */
+.numbers-section h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* Subtitle */
+.numbers-subtitle {
+  max-width: 720px;
+  margin: 0 auto 64px;
+  font-size: 1.25rem;
+  line-height: 1.75;
+  color: #d1d5db;
+}
+
+/* Grid */
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+/* Card */
+.number-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 36px 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.number-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Number */
+.number-counter {
+  font-family: "Playfair Display", serif;
+  font-size: 3.2rem;
+  font-weight: 600;
+  color: #ff4d7e;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+/* Label */
+.number-card p {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #e5e7eb;
+  margin: 0;
+}
+
+/* =========================
+   Responsive
+   ========================= */
+
+@media (max-width: 992px) {
+  .numbers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .numbers-section h2 {
+    font-size: 2.1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .numbers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .number-counter {
+    font-size: 2.6rem;
+  }
+
+  .numbers-subtitle {
+    font-size: 1.1rem;
+  }
+}
+
+</style>
+
+
+<!-- The Tools Behind Aronix Section -->
+<section class="tools-section">
+  <div class="tools-container">
+    <h2>The Tools Behind Aronix</h2>
+    <p>
+      From AI to no-code, we combine the smartest tools to power your automation journey. 
+      Aronix builds systems that work together, so your business runs on autopilot.
+    </p>
+
+    
+    
+  </div>
+</section>
+<style>
+    .tools-section {
+  background: #dbd2d5; /* dark background for contrast */
+  color: black;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.tools-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.tools-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: black;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.tools-section p {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  color: black;
+}
+
+/* Optional Logos */
+.tools-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.tools-logos img {
+  width: 100px;
+  height: auto;
+  filter: brightness(0) invert(1); /* white logos */
+  transition: transform 0.3s ease;
+}
+
+.tools-logos img:hover {
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tools-section h2 {
+    font-size: 2rem;
+  }
+
+  .tools-section p {
+    font-size: 1rem;
+  }
+
+  .tools-logos img {
+    width: 70px;
+  }
+}
+
+@media (max-width: 576px) {
+  .tools-logos {
+    gap: 20px;
+  }
+}
+
+</style>
+
+<style>
+/* =========================
+   Testimonials Section
+   ========================= */
+
+.testimonials-section {
+  background: #0b0f19;
+  padding: 96px 24px;
+  color: #f9fafb;
+}
+
+.testimonials-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.testimonials-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.testimonials-header h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.testimonials-subtitle {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: #d1d5db;
+}
+
+/* Grid */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* Card */
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 28px 24px;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35);
+}
+
+/* Quote */
+.testimonial-quote {
+  margin: 0 0 20px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #e5e7eb;
+}
+
+.testimonial-quote::before {
+  content: "“";
+  color: #ff4d7e;
+  font-size: 2.2rem;
+  line-height: 0;
+  vertical-align: -14px;
+  margin-right: 6px;
+}
+
+.testimonial-quote::after {
+  content: "”";
+  color: #ff4d7e;
+  font-size: 2.2rem;
+  line-height: 0;
+  vertical-align: -14px;
+  margin-left: 6px;
+}
+
+/* Author */
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.testimonial-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 77, 126, 0.14);
+  border: 1px solid rgba(255, 77, 126, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #ff4d7e;
+  flex: 0 0 auto;
+}
+
+.testimonial-name {
+  font-weight: 600;
+  margin: 0;
+  color: #f9fafb;
+}
+
+.testimonial-role {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+  color: #cbd5e1;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .testimonials-header h2 {
+    font-size: 2.1rem;
+  }
+}
+</style>
+
+<section class="testimonials-section">
+  <div class="testimonials-container">
+
+    <div class="testimonials-header">
+      <h2>Testimonials</h2>
+      <p class="testimonials-subtitle">
+        Real stories from businesses that transformed their workflows with Aronix.
+      </p>
+    </div>
+
+    <div class="testimonials-grid">
+
+      <!-- Testimonial 1 -->
+      <article class="testimonial-card">
+        <p class="testimonial-quote">
+          Aronix cut our manual reporting time in half and finally gave our team breathing room.
+          Their automations work reliable, clear, and easy to own.
+        </p>
+
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AC</div>
+          <div>
+            <p class="testimonial-name">Aisha Chughtai</p>
+            <p class="testimonial-role">CEO - NovaRetail</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Testimonial 2 -->
+      <article class="testimonial-card">
+        <p class="testimonial-quote">
+          Our lead management used to be chaos. Now it’s fully automated.
+          Aronix built a system that’s fast, reliable, and perfectly aligned with how we work.
+        </p>
+
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">EC</div>
+          <div>
+            <p class="testimonial-name">Emily Carter</p>
+            <p class="testimonial-role">Head Of Marketing - Northwave Media</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Testimonial 3 -->
+      <article class="testimonial-card">
+        <p class="testimonial-quote">
+          The AI chatbot Aronix created transformed our customer support.
+          Response times dropped by 80%, and our clients love the instant help.
+        </p>
+
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MR</div>
+          <div>
+            <p class="testimonial-name">Michael Reed</p>
+            <p class="testimonial-role">Product Manager - Everline Solutions</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- tsParticles CDN -->
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const counters = document.querySelectorAll(".number-counter");
+
+  function animateCounters() {
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute("data-target");
+        const count = +counter.innerText.replace(/,/g, '');
+        const increment = target / 200; // adjust speed
+        if (count < target) {
+          const newCount = Math.ceil(count + increment);
+          counter.innerText = newCount.toLocaleString();
+          setTimeout(updateCount, 10);
+        } else {
+          counter.innerText = target.toLocaleString();
+        }
+      };
+      updateCount();
+    });
+  }
+
+  // Trigger animation when section is in viewport
+  const section = document.querySelector(".numbers-section");
+  let triggered = false;
+  window.addEventListener("scroll", () => {
+    const rect = section.getBoundingClientRect();
+    if (!triggered && rect.top < window.innerHeight * 0.8) {
+      animateCounters();
+      triggered = true;
+    }
+  });
+});
+</script>
+
+<!-- tsParticles initialization -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    tsParticles.load("tsparticles", {
+        fullScreen: { enable: false },
+        fpsLimit: 120,
+        particles: {
+            number: {
+                value: 100,
+                density: { enable: true, area: 800 }
+            },
+            color: { value: "#000000" },
+            shape: { type: "circle" },
+            opacity: { value: 0.5 },
+            size: { value: { min: 1, max: 5 } },
+            links: { enable: true, distance: 150, color: "#000000", opacity: 0.5, width: 1 },
+            move: { enable: true, speed: 1, outModes: "bounce" }
+        },
+        interactivity: {
+            events: { onHover: { enable: true, mode: "repulse" }, resize: true },
+            modes: { repulse: { distance: 200, duration: 0.4 } }
+        },
+        detectRetina: true
+    });
+});
+</script>
+
+{% endblock %}
