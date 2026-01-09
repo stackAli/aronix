@@ -4,159 +4,246 @@
     <meta charset="UTF-8">
     <title>{% block title %}My Website{% endblock %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* -----------------
+           Global Reset
+        ------------------ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        }
 
+        body {
+            background-color: #f4f6f8;
+            color: #2c2c2c;
+            line-height: 1.7;
+        }
+
+        /* -----------------
+           Header / Navbar
+        ------------------ */
+        header {
+            background: #e31f69;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1280px;
+            margin: auto;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Logo */
+        .logo img {
+            height: 42px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Navigation Links */
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links li a {
+            color: #e5e7eb;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            color: #38bdf8;
+        }
+
+        .nav-links li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: #38bdf8;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        /* Request Quote Button */
+        .nav-links .btn a {
+            background: white;
+            color: #e31f69;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links .btn a::after {
+            display: none;
+        }
+
+        .nav-links .btn a:hover {
+            transform: translateY(-2px);
+            color: black;
+        }
+
+        /* -----------------
+           Footer
+        ------------------ */
+        .site-footer {
+            background: #2b3142;
+            color: #e5e7eb;
+            padding: 80px 24px 40px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 1.8rem;
+            margin-bottom: 14px;
+            color: #ffffff;
+        }
+
+        .footer-brand p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #cbd5e1;
+            max-width: 420px;
+        }
+
+        .footer-column h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 18px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #ff4d7e;
+            transform: translateX(4px);
+        }
+
+        .footer-contact p,
+        .footer-contact a {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .footer-contact a:hover {
+            color: #ff4d7e;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+
+        /* -----------------
+           Responsive
+        ------------------ */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 12px;
+                width: 100%;
+            }
+
+            .nav-links li a {
+                font-size: 16px;
+            }
+
+            .logo img {
+                height: 38px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .footer-brand p {
+                max-width: 100%;
+            }
+
+            .footer-column h4 {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
 </head>
 <body>
-<style>
-/* -----------------
-   Global Reset
------------------- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Inter", "Segoe UI", Arial, sans-serif;
-}
-
-/* -----------------
-   Base Layout
------------------- */
-body {
-    background-color: #f4f6f8;
-    color: #2c2c2c;
-    line-height: 1.7;
-}
-
-/* -----------------
-   Header / Navbar
------------------- */
-header {
-    background: #e31f69; /* dark navy */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.navbar {
-    max-width: 1280px;
-    margin: auto;
-    padding: 14px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-/* -----------------
-   Logo
------------------- */
-.logo a {
-    display: flex;
-    align-items: center;
-}
-
-.logo img {
-    height: 42px;
-    width: auto;
-    transition: transform 0.3s ease;
-}
-
-.logo img:hover {
-    transform: scale(1.05);
-}
-
-/* -----------------
-   Navigation Links
------------------- */
-.nav-links {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 32px;
-}
-
-.nav-links li a {
-    color: #e5e7eb;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    position: relative;
-    transition: color 0.3s ease;
-}
-
-.nav-links li a:hover {
-    color: #38bdf8;
-}
-
-/* underline animation */
-.nav-links li a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 0;
-    height: 2px;
-    background: #38bdf8;
-    transition: width 0.3s ease;
-}
-
-.nav-links li a:hover::after {
-    width: 100%;
-}
-
-/* -----------------
-   Request Quote Button
------------------- */
-.nav-links .btn a {
-    background: white;
-    color: #e31f69;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-weight: 600;
-    
-    transition: all 0.3s ease;
-}
-
-.nav-links .btn a::after {
-    display: none;
-}
-
-.nav-links .btn a:hover {
-    transform: translateY(-2px);
-    color: black;
-}
-
-
-/* -----------------
-   Footer
------------------- */
-footer {
-    background: #020617;
-    color: #9ca3af;
-    text-align: center;
-    padding: 18px 0;
-    font-size: 14px;
-}
-
-/* -----------------
-   Responsive
------------------- */
-@media (max-width: 768px) {
-    .navbar {
-        flex-direction: column;
-        gap: 18px;
-    }
-
-    .nav-links {
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .logo img {
-        height: 38px;
-    }
-}
-</style>
 
     <!-- Navbar -->
     <header>
@@ -166,7 +253,6 @@ footer {
                     <img src="{{ url_for('static', filename='Aronix-1.png') }}" alt="MySite Logo">
                 </a>
             </div>
-
 
             <ul class="nav-links">
                 <li><a href="{{ url_for('home') }}">Home</a></li>
@@ -185,213 +271,54 @@ footer {
         {% block content %}{% endblock %}
     </main>
 
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Brand / About -->
+                <div class="footer-brand">
+                    <h3>Aronix</h3>
+                    <p>We help businesses save time, cut manual work, and scale operations through AI-driven systems and no-code workflow automation.</p>
+                </div>
 
- <style>
-    /* =========================
-   Footer
-========================= */
+                <!-- Company -->
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
 
-.site-footer {
-  background: #2b3142; /* Dark navy/charcoal */
-  color: #e5e7eb;      /* Light text */
-  padding: 80px 24px 40px;
-  font-family: 'Montserrat', sans-serif;
-}
+                <!-- Business -->
+                <div class="footer-column">
+                    <h4>Business</h4>
+                    <ul>
+                        <li><a href="/projects">Project</a></li>
+                        <li><a href="/team">Our Team</a></li>
+                        <li><a href="/facts">Facts</a></li>
+                        <li><a href="/customers">Customers</a></li>
+                    </ul>
+                </div>
 
-.footer-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
+                <!-- Contact -->
+                <div class="footer-column footer-contact">
+                    <h4>Get In Touch</h4>
+                    <p>Rt. 66, Lahore, Pakistan, 54000</p>
+                    <p><a href="mailto:info@aronix.io">info@aronix.io</a></p>
+                    <p><a href="tel:+923054800208">+92 305 4800208</a></p>
+                    <p><a href="tel:+10019876543210">+001 987-654-3210</a></p>
+                </div>
+            </div>
 
-/* Footer Top Grid */
-.footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.5fr;
-  gap: 48px;
-  margin-bottom: 48px;
-}
-
-/* Brand / About */
-.footer-brand h3 {
-  font-family: "Playfair Display", serif;
-  font-size: 1.8rem;
-  margin-bottom: 14px;
-  color: #ffffff;
-}
-
-.footer-brand p {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: #cbd5e1;
-  max-width: 420px;
-}
-
-/* Column Titles */
-.footer-column h4 {
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #ffffff;
-  margin-bottom: 18px;
-}
-
-/* Links */
-.footer-column ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.footer-column ul li {
-  margin-bottom: 12px;
-}
-
-.footer-column ul li a {
-  color: #cbd5e1;
-  text-decoration: none;
-  font-size: 0.95rem;
-  transition: color 0.3s ease, transform 0.2s ease;
-}
-
-.footer-column ul li a:hover {
-  color: #ff4d7e;
-  transform: translateX(4px);
-}
-
-/* Contact Info */
-.footer-contact p {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #cbd5e1;
-  margin-bottom: 10px;
-}
-
-.footer-contact a {
-  color: #cbd5e1;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.footer-contact a:hover {
-  color: #ff4d7e;
-}
-
-/* Social Icons (optional) */
-.footer-social {
-  margin-top: 20px;
-}
-
-.footer-social a {
-  display: inline-block;
-  margin-right: 12px;
-  font-size: 1.2rem;
-  color: #cbd5e1;
-  transition: color 0.3s ease, transform 0.2s ease;
-}
-
-.footer-social a:hover {
-  color: #ff4d7e;
-  transform: scale(1.2);
-}
-
-/* Bottom Bar */
-.footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 24px;
-  text-align: center;
-  font-size: 0.9rem;
-  color: #9ca3af;
-}
-
-/* Responsive */
-@media (max-width: 992px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-  }
-}
-
-@media (max-width: 576px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .footer-brand p {
-    max-width: 100%;
-  }
-
-  .footer-column h4 {
-    font-size: 0.95rem;
-  }
-}
-
- </style>   
-
-<footer class="site-footer">
-  <div class="footer-container">
-
-    <div class="footer-grid">
-
-      <!-- Brand / About -->
-      <div class="footer-brand">
-        <h3>Aronix</h3>
-        <p>
-          We help businesses save time, cut manual work, and scale operations
-          through AI-driven systems and no-code workflow automation.
-        </p>
-      </div>
-
-      <!-- Company -->
-      <div class="footer-column">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/contact">Contact</a></li>
-        </ul>
-      </div>
-
-      <!-- Business -->
-      <div class="footer-column">
-        <h4>Business</h4>
-        <ul>
-          <li><a href="/projects">Project</a></li>
-          <li><a href="/team">Our Team</a></li>
-          <li><a href="/facts">Facts</a></li>
-          <li><a href="/customers">Customers</a></li>
-        </ul>
-      </div>
-
-      <!-- Contact -->
-      <div class="footer-column footer-contact">
-        <h4>Get In Touch</h4>
-        <p>Rt. 66, Lahore, Pakistan, 54000</p>
-        <p>
-          <a href="mailto:info@aronix.io">info@aronix.io</a>
-        </p>
-        <p>
-          <a href="tel:+923054800208">+92 305 4800208</a>
-        </p>
-        <p>
-          <a href="tel:+10019876543210">+001 987-654-3210</a>
-        </p>
-      </div>
-
-    </div>
-
-    <!-- Bottom -->
-    <div class="footer-bottom">
-      © 2026 Aronix. All rights reserved.
-    </div>
-
-  </div>
-</footer>
-
-        
-    
+            <!-- Bottom -->
+            <div class="footer-bottom">
+                © 2026 Aronix. All rights reserved.
+            </div>
+        </div>
+    </footer>
 
 </body>
 </html>
