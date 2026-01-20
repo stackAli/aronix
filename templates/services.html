@@ -1,0 +1,480 @@
+{% extends "base.html" %}
+
+{% block title %}Services | Aronix{% endblock %}
+{% block meta_description %}
+Aronix provides innovative AI-driven automation solutions, workflow optimization, and intelligent business systems for measurable growth.
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================
+     Hero Section
+========================= -->
+<section class="services-hero">
+  <div class="services-container">
+    <h1>Automation Solutions That Work Smarter</h1>
+    <h2>Helping businesses save time, reduce manual work, and scale faster</h2>
+    <p>
+      Our AI-driven systems and workflow automation solutions are designed to fit your
+      unique business needs and deliver measurable results — smarter, faster, and more efficiently.
+    </p>
+  </div>
+
+
+<style>
+/* =========================
+   Services Hero
+========================= */
+.services-hero {
+  position: relative;
+  text-align: center;
+ 
+  color: black;
+  background: linear-gradient(105deg, #f4b2c6 0%, #ffffff 90%);
+  overflow: visible;
+}
+
+.services-container {
+   padding-top: 80px;
+  padding-bottom: 30px;  
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.services-hero h1 {
+  font-size: 3rem;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.services-hero h2 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+.services-hero p {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 992px) {
+  .services-cards {
+    flex-direction: column;
+    bottom: -90px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .services-hero h1 {
+    font-size: 2.2rem;
+  }
+  .services-hero h2 {
+    font-size: 1.25rem;
+  }
+  .services-hero p {
+    font-size: 1rem;
+  }
+  .service-card {
+    padding: 28px 20px;
+  }
+  .service-card h3 {
+    font-size: 1.5rem;
+  }
+}
+</style>
+
+
+<!-- Services / Solutions Section -->
+<section class="solutions-section">
+  <div class="solutions-container">
+    <h2>Our Solutions</h2>
+    <div class="solutions-grid">
+
+      <!-- Card 1 -->
+      <div class="solution-card">
+        <h3>Business Process Automation</h3>
+        <p>We help you automate repetitive workflows so your team can focus on high-value tasks instead of manual, time-consuming ones.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="solution-card">
+        <h3>AI Chatbots & Customer Support</h3>
+        <p>Our intelligent chatbots handle customer queries, lead capture, and support ensuring your business is available 24/7 without extra staff.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="solution-card">
+        <h3>Lead Generation Automation</h3>
+        <p>We build smart lead systems that automatically find, qualify, and organize potential customers, so you never miss an opportunity.</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="solution-card">
+        <h3>Workflow Integration</h3>
+        <p>Aronix connects all your tools from CRMs to Google Sheets to Slack creating a seamless system where data flows automatically.</p>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="solution-card">
+        <h3>Social Media Automation</h3>
+        <p>From scheduling posts to generating content ideas, we use AI to make your brand consistent, active, and engaging across all platforms.</p>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="solution-card">
+        <h3>Reporting and Analytics</h3>
+        <p>We automate your reporting process with real-time dashboards, giving you clear insights and performance metrics without any manual effort.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<style>
+.solutions-section {
+  margin-top: 20px;
+  background-color: #f9f9f9;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.solutions-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.solutions-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #81133b;
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Card styling */
+.solution-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 30px 25px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+}
+
+.solution-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.solution-card h3 {
+  font-size: 1.5rem;
+  color: #ff4d7e;
+  margin-bottom: 15px;
+}
+
+.solution-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .solutions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .solutions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+
+<style>
+    .help-section {
+  background: linear-gradient(135deg, #f4b2c6, #81133b); /* gradient background */
+  color: black;
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.help-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.help-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.help-section p {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  color: #fff;
+}
+
+.btn-help {
+  display: inline-block;
+  padding: 0.85rem 2.2rem;
+  background: #ff4d7e;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(255, 77, 126, 0.4);
+}
+
+.btn-help:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(255, 77, 126, 0.5);
+  background: #e03a6c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .help-section h2 {
+    font-size: 2rem;
+  }
+
+  .help-section p {
+    font-size: 1rem;
+  }
+
+  .btn-help {
+    font-size: 1rem;
+    padding: 0.7rem 1.8rem;
+  }
+}
+
+</style>
+<!-- How Can We Help You Section -->
+<section class="help-section">
+  <div class="help-container">
+    <h2>How Can We Help You?</h2>
+    <p>
+      We design AI-powered automations that save you hours every week. From streamlining your workflows to integrating tools you already use, Aronix helps you run smarter, faster, and more efficiently.
+    </p>
+    <a href="/book" class="btn-help">Book a Meeting</a>
+  </div>
+</section>
+
+
+<!-- =========================
+     Our Customers
+========================= -->
+<section class="customers-section">
+  <div class="customers-wrapper">
+
+    <!-- Heading & Description -->
+    <div class="customers-header">
+      <h2>Our Customers</h2>
+      <p>
+        We collaborate with forward-focused companies that value innovation, efficiency, and growth.
+        Our partners trust Aronix to build reliable automation systems that save time, reduce costs,
+        and drive measurable results. Each collaboration represents our shared vision, combining
+        technology and strategy to create lasting impact.
+      </p>
+    </div>
+
+    <!-- Customer Logos -->
+    <div class="customers-logos">
+      <div class="customer-logo">
+        <img src="/static/customer1.png" alt="Customer 1 Logo">
+      </div>
+      <div class="customer-logo">
+        <img src="/static/customer2.png" alt="Customer 2 Logo">
+      </div>
+      <div class="customer-logo">
+        <img src="/static/customer3.png" alt="Customer 3 Logo">
+      </div>
+      <div class="customer-logo">
+        <img src="/static/customer4.png" alt="Customer 4 Logo">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* =========================
+   Our Customers
+========================= */
+.customers-section {
+  padding: 120px 24px;
+  background: #f9fafb;
+  text-align: center;
+}
+
+.customers-wrapper {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.customers-header h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  color: #111827;
+}
+
+.customers-header p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #4b5563;
+  max-width: 850px;
+  margin: 0 auto 50px;
+}
+
+/* Logos Grid */
+.customers-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.customer-logo img {
+  max-width: 200px;
+  max-height: 120px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  transition: all 0.3s ease;
+}
+
+.customer-logo img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .customers-logos {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .customers-logos {
+    gap: 20px;
+  }
+  .customer-logo img {
+    max-width: 120px;
+    max-height: 60px;
+  }
+}
+</style>
+
+
+<style>
+  .project-cta {
+  background: #ffffff; /* white panel container */
+  padding: 40px 24px; /* smaller padding */
+  margin: 60px 0; /* less vertical spacing */
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08); /* softer shadow */
+  position: relative;
+  z-index: 10;
+}
+
+.project-cta-wrapper {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px; /* smaller gap */
+}
+
+.project-cta-content h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem; /* smaller font */
+  margin-bottom: 12px;
+  color: #111827;
+}
+
+.project-cta-content p {
+  font-size: 1rem; /* smaller font */
+  line-height: 1.6;
+  max-width: 500px; /* tighter width */
+  color: #4b5563;
+}
+
+/* Button */
+.project-cta-btn {
+  display: inline-block;
+  padding: 12px 32px; /* smaller button */
+  font-size: 0.95rem; /* slightly smaller text */
+  font-weight: 600;
+  border-radius: 12px;
+  background: #e31f69;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.project-cta-btn:hover {
+  background: #f43f8c;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(227, 31, 105, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .project-cta-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .project-cta-action {
+    margin-top: 15px;
+  }
+}
+
+</style>
+<section class="project-cta">
+  <div class="project-cta-wrapper">
+
+    <div class="project-cta-content">
+      <h2>Would you like to start a project with us?</h2>
+      <p>
+        Let’s build something smarter together. Share your goals, and we’ll help
+        you design an automation system that delivers measurable, real-world results.
+      </p>
+    </div>
+
+    <div class="project-cta-action">
+      <a href="/contact" class="project-cta-btn">Get a Quote</a>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | Aronix{% endblock %}
+{% block meta_description %}
+Connect with Aronix – AI automation solutions to help businesses save time, scale faster, and work smarter.
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================
+     Contact Hero Section
+========================= -->
+<section class="contact-hero">
+  <div class="contact-container">
+    <h1>Contact Us</h1>
+    <h2>Connect with Aronix for Smart Business Solutions</h2>
+    <p>
+      Let’s discuss how automation can transform your operations. Our team is ready
+      to understand your goals and design solutions that help your business save time,
+      scale faster, and stay ahead.
+    </p>
+  </div>
+</section>
+
+<!-- =========================
+     Contact Form & Info (Separate Container)
+========================= -->
+<section class="contact-section">
+  <div class="contact-card">
+
+    <div class="contact-wrapper">
+
+      <!-- Contact Form -->
+      <div class="contact-form-container">
+        <h3>Send Us a Message</h3>
+        <form method="POST" action="/contact/submit">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" name="company" placeholder="Your Company">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
+          </div>
+          <button type="submit" class="contact-btn">Submit</button>
+        </form>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <p><strong>Address:</strong> Rt. 66, Lahore, Pakistan, 54000</p>
+        <p><strong>Email:</strong> <a href="mailto:info@aronix.io">info@aronix.io</a></p>
+        <p><strong>Phone:</strong> +92 305 4800208 / +001 987-654-3210</p>
+        <p>We’ll respond promptly and help you explore the best automation solutions for your business.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* =========================
+     Contact Hero
+========================= */
+.contact-hero {
+  text-align: center;
+  padding: 140px 24px 100px;
+  background: linear-gradient(105deg, #f4b2c6 0%, #ffffff 90%);
+  color: black;
+  padding-bottom: 220px;
+}
+
+.contact-container h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.contact-container h2 {
+  font-size: 1.6rem;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.contact-container p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* =========================
+     Contact Card Container
+========================= */
+.contact-card {
+  background: #ffffff;
+  width: 80vw;
+  height: auto;
+  margin: -80px auto 100px; /* negative top margin to overlap hero */
+  padding: 60px 40px;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+  position: relative;
+  z-index: 10;
+}
+
+/* =========================
+     Contact Section Grid
+========================= */
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* Contact Form */
+.contact-form-container h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  margin-bottom: 24px;
+  color: #111827;
+}
+
+.contact-form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-form-container label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+  color: #374151;
+}
+
+.contact-form-container input,
+.contact-form-container textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form-container input:focus,
+.contact-form-container textarea:focus {
+  outline: none;
+  border-color: #e31f69;
+  box-shadow: 0 0 8px rgba(227,31,105,0.25);
+}
+
+.contact-form-container textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.contact-btn {
+  padding: 14px 36px;
+  background: #e31f69;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-btn:hover {
+  background: #f43f8c;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(227,31,105,0.3);
+}
+
+/* Contact Info */
+.contact-info h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #111827;
+}
+
+.contact-info p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #4b5563;
+  margin-bottom: 12px;
+}
+
+.contact-info a {
+  color: #e31f69;
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .contact-card {
+    margin: -60px 20px 60px;
+    padding: 40px 20px;
+  }
+}
+</style>
+
+{% endblock %}
